@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Star 的像素办公室</title>
+    <title>Star Office Live</title>
     <style>
         @font-face {
             font-family: 'ArkPixel';
@@ -20,16 +20,32 @@
         }
 
         body {
-            background: #1a1a2e;
+            background:
+                radial-gradient(circle at 18% 0%, rgba(34, 197, 94, 0.14), transparent 26%),
+                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.12), transparent 25%),
+                linear-gradient(180deg, #171525 0%, #0e1420 48%, #10131b 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
             min-height: 100vh;
             font-family: 'ArkPixel', 'Courier New', monospace;
-            padding: 20px 0;
-            gap: 10px;
+            padding: 18px 0 28px;
+            gap: 12px;
             overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), rgba(0, 0, 0, .2));
         }
 
         /* 底部面板容器 */
@@ -40,23 +56,72 @@
             will-change: transform;
         }
 
+        #office-topbar {
+            width: 1280px;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 18px 14px 150px;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, rgba(20, 24, 36, 0.96), rgba(24, 35, 42, 0.96));
+            border: 4px solid #0e1119;
+            box-shadow: 0 12px 0 rgba(0, 0, 0, .22), inset 0 0 0 1px rgba(255, 255, 255, .06);
+            image-rendering: pixelated;
+        }
+
+        .office-eyebrow {
+            color: #86efac;
+            font-size: 11px;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        #office-topbar h1 {
+            color: #fef3c7;
+            font-size: 28px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .office-topbar-copy {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.55;
+            max-width: 460px;
+            text-align: right;
+        }
+
+        .office-topbar-copy strong {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
         body.drawer-open #main-stage {
             /* 与右侧抽屉并列：按视口动态左移，确保与抽屉至少保留 20px 间隔 */
             transform: translateX(calc(-1 * max(0px, (min(320px, 92vw) + 20px) - ((100vw - 1280px) / 2))));
         }
 
         #bottom-panels {
-            display: flex;
-            gap: 20px;
+            display: grid;
+            grid-template-columns: 460px 390px 1fr;
+            gap: 16px;
             width: 1280px;
             max-width: none;
-            justify-content: flex-start;
-            margin-top: 20px;
+            align-items: stretch;
+            justify-content: stretch;
+            margin-top: 16px;
         }
 
         #game-container {
             position: relative;
-            border: 0;
+            border: 4px solid #0e1119;
+            background: #030712;
+            box-shadow: 0 14px 0 rgba(0, 0, 0, .22), 0 0 0 1px rgba(255, 255, 255, .04) inset;
             image-rendering: pixelated;
             width: 1280px;
             height: 720px;
@@ -73,7 +138,7 @@
             /* 再兜底一次：即使外层高度变化，也不要拉伸变形 */
             object-fit: contain;
             /* 边框改为直接贴合画布内部，避免“框比地图大” */
-            box-shadow: inset 0 0 0 4px #64477d;
+            box-shadow: inset 0 0 0 2px rgba(251, 191, 36, .42);
             position: relative;
             z-index: 10;
         }
@@ -169,16 +234,16 @@
         /* 状态控制栏 */
         #control-bar {
             position: relative;
-            background: #141722;
-            padding: 10px 10px 12px;
+            background: linear-gradient(180deg, rgba(18, 24, 35, .98), rgba(13, 18, 28, .98));
+            padding: 14px;
             border-radius: 0;
             border: 4px solid #0e1119;
-            box-shadow: none;
-            width: 390px;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(255, 255, 255, .05);
+            width: 100%;
             height: 300px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 14px;
             overflow: hidden;
         }
 
@@ -230,12 +295,12 @@
 
         #control-bar-title {
             color: #ffd700;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: bold;
             text-align: center;
             letter-spacing: 1px;
             padding: 6px 0 10px;
-            border-bottom: 0;
+            border-bottom: 1px solid rgba(251, 191, 36, .22);
         }
 
         #control-buttons {
@@ -243,9 +308,7 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             align-content: start;
-            padding-top: 4px;
-            padding-left: 10px;
-            padding-right: 10px;
+            padding: 2px 4px 0;
             box-sizing: border-box;
         }
 
@@ -1003,19 +1066,75 @@
             filter: brightness(0.97);
         }
 
+        #control-bar #btn-state-idle,
+        #control-bar #btn-state-writing,
+        #control-bar #btn-state-syncing,
+        #control-bar #btn-state-error,
+        #control-bar #btn-open-drawer {
+            background-image: none !important;
+            background-color: #1f2937 !important;
+            border: 1px solid #475569 !important;
+            border-radius: 6px !important;
+            color: #f8fafc !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            line-height: 1.15 !important;
+            padding: 0 8px !important;
+            text-shadow: none !important;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22), 0 2px 0 rgba(0, 0, 0, .22);
+        }
+
+        #control-bar #btn-state-idle {
+            background-color: #263444 !important;
+            border-color: #64748b !important;
+        }
+
+        #control-bar #btn-state-writing {
+            background-color: #2f3f2f !important;
+            border-color: #65a30d !important;
+        }
+
+        #control-bar #btn-state-syncing {
+            background-color: #243b53 !important;
+            border-color: #38bdf8 !important;
+        }
+
+        #control-bar #btn-state-error {
+            background-color: #4a2228 !important;
+            border-color: #fb7185 !important;
+        }
+
+        #control-bar #btn-open-drawer {
+            height: 58px;
+            margin-top: 4px;
+            background-color: #7c4a12 !important;
+            border-color: #f59e0b !important;
+            color: #fff7ed !important;
+            font-size: 15px !important;
+        }
+
+        #control-bar #btn-state-idle:hover,
+        #control-bar #btn-state-writing:hover,
+        #control-bar #btn-state-syncing:hover,
+        #control-bar #btn-state-error:hover,
+        #control-bar #btn-open-drawer:hover {
+            filter: brightness(1.14);
+            transform: translateY(-1px);
+        }
+
         /* Guest Agent 名单面板（右下角） */
         #guest-agent-panel {
             position: relative;
-            width: 390px;
+            width: 100%;
             height: 300px;
-            background: #141722;
-            padding: 10px 10px 12px;
+            background: linear-gradient(180deg, rgba(18, 24, 35, .98), rgba(13, 18, 28, .98));
+            padding: 14px;
             border-radius: 0;
             border: 4px solid #0e1119;
-            box-shadow: none;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(255, 255, 255, .05);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             overflow: hidden;
         }
 
@@ -1067,13 +1186,45 @@
 
         #guest-agent-panel-title {
             color: #ffd700;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: bold;
             text-align: center;
             letter-spacing: 1px;
             padding: 6px 0 10px;
-            border-bottom: 0;
+            border-bottom: 1px solid rgba(251, 191, 36, .22);
             margin-bottom: 0;
+        }
+
+        #company-status-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .company-status-card {
+            background: linear-gradient(180deg, #253044, #1b2434);
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+            min-width: 0;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .24);
+        }
+
+        .company-status-value {
+            color: #fef3c7;
+            font-size: 20px;
+            line-height: 1.1;
+        }
+
+        .company-status-label {
+            color: #aeb8cc;
+            font-size: 10px;
+            line-height: 1.3;
+            margin-top: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         #guest-agent-list {
@@ -1103,16 +1254,67 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: #3a3f4f;
+            background: rgba(30, 41, 59, .86);
             padding: 8px 10px;
             border-radius: 6px;
-            border: 1px solid #555;
+            border: 1px solid rgba(100, 116, 139, .62);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03);
         }
 
         .guest-agent-name {
             color: #fff;
             font-size: 14px;
             flex-shrink: 0;
+        }
+
+        .guest-agent-meta {
+            color: #cbd5e1;
+            font-size: 11px;
+            line-height: 1.45;
+            margin-top: 3px;
+        }
+
+        .guest-agent-detail {
+            color: #94a3b8;
+            font-size: 10px;
+            line-height: 1.45;
+            margin-top: 2px;
+            max-width: 210px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .guest-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid #4b5563;
+            border-radius: 999px;
+            padding: 2px 7px;
+            background: #111827;
+            color: #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .guest-status-pill.online {
+            border-color: #22c55e;
+            color: #bbf7d0;
+        }
+
+        .guest-status-pill.working {
+            border-color: #f59e0b;
+            color: #fde68a;
+        }
+
+        .guest-status-pill.offline {
+            border-color: #64748b;
+            color: #cbd5e1;
+        }
+
+        .guest-status-pill.error {
+            border-color: #ef4444;
+            color: #fecaca;
         }
 
         .guest-agent-buttons {
@@ -1122,10 +1324,11 @@
         }
 
         .guest-agent-buttons button {
+            min-height: 32px;
             padding: 6px 10px;
             border-radius: 4px;
-            border: 2px solid #555;
-            background: #4a4f5f;
+            border: 1px solid #64748b;
+            background: #334155;
             color: #fff;
             font-family: 'ArkPixel', monospace;
             font-size: 12px;
@@ -1139,8 +1342,8 @@
         }
 
         .guest-agent-buttons button.leave-btn {
-            background: #5a1818;
-            border-color: #e94560;
+            background: #7f1d1d;
+            border-color: #fb7185;
         }
 
         .guest-agent-buttons button.leave-btn:hover {
@@ -1150,7 +1353,7 @@
         /* Memo 区域 - 4:3 小正方形 */
         #memo-panel {
             position: relative;
-            width: 460px;
+            width: 100%;
             height: 300px;
             background-image: url('/static/memo-bg.webp');
             background-size: cover;
@@ -1158,7 +1361,7 @@
             border: 4px solid #0e1119;
             border-radius: 0;
             padding: 14px 16px;
-            box-shadow: none;
+            box-shadow: 0 10px 0 rgba(0, 0, 0, .2), inset 0 0 0 1px rgba(255, 255, 255, .05);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -1247,11 +1450,11 @@
             word-wrap: break-word;
             overflow-y: auto;
             flex-grow: 1;
-            padding-right: 4px;
+            padding-right: 10px;
             position: relative;
-            left: 100px;
-            /* move content right by 100px */
+            left: 92px;
             top: -10px;
+            max-width: 305px;
         }
 
         #memo-content::-webkit-scrollbar {
@@ -1318,6 +1521,29 @@
                 width: 100vw;
                 min-width: 0;
                 margin-left: 0 !important;
+            }
+
+            #office-topbar {
+                width: 100vw;
+                min-height: auto;
+                margin-bottom: 0;
+                border-left: 0;
+                border-right: 0;
+                padding: 96px 14px 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            #office-topbar h1 {
+                font-size: 22px;
+            }
+
+            .office-topbar-copy {
+                max-width: none;
+                text-align: left;
+                font-size: 12px;
+                line-height: 1.5;
             }
 
             #bottom-panels {
@@ -1403,6 +1629,16 @@
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 8px;
+            }
+
+            #company-status-summary {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .guest-agent-detail {
+                max-width: 100%;
+                white-space: normal;
             }
 
             #status-text {
@@ -1503,6 +1739,16 @@
     </div>
 
     <div id="main-stage">
+        <header id="office-topbar">
+            <div>
+                <div class="office-eyebrow">LIVE COMPANY VIEW</div>
+                <h1>Star Office</h1>
+            </div>
+            <div class="office-topbar-copy">
+                <strong>会社の今</strong>を、作業・同期・待機の状態でひと目に整えるピクセル司令室。
+            </div>
+        </header>
+
         <div id="game-container">
             <div id="game-skeleton">
                 <div class="hint">正在进入像素办公室…</div>
@@ -1538,6 +1784,7 @@
             <!-- Guest Agent 名单面板（右下角） -->
             <div id="guest-agent-panel">
                 <div id="guest-agent-panel-title">访 客 列 表</div>
+                <div id="company-status-summary" aria-live="polite"></div>
                 <div id="guest-agent-list">
                     <div style="color:#9ca3af;font-size:12px;text-align:center;padding:20px 0;">正在加载访客...</div>
                 </div>
@@ -1679,7 +1926,7 @@
     <script src="/static/vendor/phaser-3.80.1.min.js?v={{VERSION_TIMESTAMP}}"></script>
     <script>
         // 简易中英文切换
-        let uiLang = localStorage.getItem('uiLang') || 'en';
+        let uiLang = localStorage.getItem('uiLang') || 'ja';
         const I18N = {
             zh: {
                 controlTitle: 'Star 状态',
@@ -1707,6 +1954,10 @@
                 assetHintDefault: '通用素材：建议保持原图尺寸、透明通道与视觉重心一致，避免错位或失真',
                 showCoords: '显示坐标', hideCoords: '隐藏坐标', moveView: '移动视野', lockView: '锁定视野',
                 memoTitle: '昨 日 小 记', guestTitle: '访 客 列 表', officeTitle: '海辛小龙虾的办公室',
+                companyActive: '在线', companyWorking: '工作中', companyOffline: '离线',
+                emptyGuests: '暂无访客',
+                visitorFallbackName: '未命名访客',
+                actionExchangeSkill: '交换skill', actionLeaveRoom: '离开房间',
                 loadingOffice: '正在加载 Star 的像素办公室...'
             },
             en: {
@@ -1735,6 +1986,10 @@
                 assetHintDefault: 'Generic asset: keep source size, alpha channel, and visual anchor to avoid drift/distortion',
                 showCoords: 'Show Coords', hideCoords: 'Hide Coords', moveView: 'Pan View', lockView: 'Lock View',
                 memoTitle: 'YESTERDAY NOTES', guestTitle: 'VISITOR LIST', officeTitle: 'Haixin Lobster Office',
+                companyActive: 'Online', companyWorking: 'Working', companyOffline: 'Offline',
+                emptyGuests: 'No visitors yet',
+                visitorFallbackName: 'Unnamed visitor',
+                actionExchangeSkill: 'Exchange skill', actionLeaveRoom: 'Leave room',
                 loadingOffice: 'Loading Star’s pixel office...'
             },
             ja: {
@@ -1762,7 +2017,11 @@
                 assetHintNotInScene: '現在のシーンでこのオブジェクトは未検出です。ファイル差し替えは可能（更新後に反映）',
                 assetHintDefault: '汎用素材：元サイズ・透過・視覚アンカーを維持し、ズレや崩れを防いでください',
                 showCoords: '座標表示', hideCoords: '座標非表示', moveView: '視点移動', lockView: '視点固定',
-                memoTitle: '昨日のメモ', guestTitle: '訪問者リスト', officeTitle: 'ハイシン・ロブスターのオフィス',
+                memoTitle: '昨日のメモ', guestTitle: '会社の様子', officeTitle: 'Star Office',
+                companyActive: '在席', companyWorking: '作業中', companyOffline: '離席',
+                emptyGuests: 'いまは訪問者がいません',
+                visitorFallbackName: '名前未設定のAgent',
+                actionExchangeSkill: 'Skill連携', actionLeaveRoom: '退出',
                 loadingOffice: 'Star のピクセルオフィスを読み込み中...'
             }
         };
@@ -1872,6 +2131,7 @@
 
             // 语言切换后立即重绘资产侧栏，确保易懂名同步更新
             renderAssetDrawerList();
+            renderGuestAgentList();
 
             // 语言切换后同步刷新已选资产的指导文案（上传区小字三语联动）
             if (selectedAssetInfo && selectedAssetInfo.path) {
@@ -3806,46 +4066,102 @@
             return [...realVisitors, ...demoVisitors];
         }
 
+        function getCompanyPeople() {
+            const realPeople = Array.isArray(guestAgents) ? guestAgents : [];
+            if (!DEMO_MODE) return realPeople;
+
+            ensureDemoVisitors();
+            const demoVisitors = window.__demoVisitors.filter(v => !hiddenDemoNames.has(v.name));
+            return [...realPeople, ...demoVisitors];
+        }
+
+        function escapeHtml(value) {
+            return String(value || '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function getLocalizedStatus(agent) {
+            const authStatus = agent.authStatus || 'pending';
+            const state = normalizeState(agent.state || 'idle');
+            const statusMap = {
+                zh: { approved: '已授权', pending: '待授权', rejected: '已拒绝', offline: '离线' },
+                en: { approved: 'Online', pending: 'Pending', rejected: 'Rejected', offline: 'Offline' },
+                ja: { approved: '在席', pending: '承認待ち', rejected: '拒否済み', offline: '離席' }
+            };
+            const stateMap = {
+                zh: { idle: '待命', writing: '工作', researching: '调研', executing: '执行', syncing: '同步', error: '报警' },
+                en: { idle: 'Idle', writing: 'Writing', researching: 'Researching', executing: 'Executing', syncing: 'Syncing', error: 'Alert' },
+                ja: { idle: '待機', writing: '作業', researching: '調査', executing: '実行', syncing: '同期', error: '警戒' }
+            };
+            const langStatus = statusMap[uiLang] || statusMap.en;
+            const langState = stateMap[uiLang] || stateMap.en;
+            const tone = authStatus === 'offline' ? 'offline' : (state === 'error' ? 'error' : (state === 'idle' ? 'online' : 'working'));
+            return {
+                authText: langStatus[authStatus] || authStatus,
+                stateText: langState[state] || state,
+                tone
+            };
+        }
+
+        function renderCompanyStatusSummary(visitors) {
+            const summary = document.getElementById('company-status-summary');
+            if (!summary) return;
+
+            const active = visitors.filter(a => (a.authStatus || 'pending') !== 'offline').length;
+            const working = visitors.filter(a => {
+                if ((a.authStatus || 'pending') === 'offline') return false;
+                return ['writing', 'researching', 'executing', 'syncing'].includes(normalizeState(a.state || 'idle'));
+            }).length;
+            const offline = visitors.filter(a => (a.authStatus || 'pending') === 'offline').length;
+
+            const items = [
+                { label: t('companyActive'), value: active },
+                { label: t('companyWorking'), value: working },
+                { label: t('companyOffline'), value: offline }
+            ];
+
+            summary.innerHTML = items.map(item => `
+                <div class="company-status-card">
+                    <div class="company-status-value">${item.value}</div>
+                    <div class="company-status-label">${escapeHtml(item.label)}</div>
+                </div>
+            `).join('');
+        }
+
         function renderGuestAgentList() {
             const list = document.getElementById('guest-agent-list');
             if (!list) return;
 
             const visitors = getMergedVisitors();
+            renderCompanyStatusSummary(getCompanyPeople());
+
             if (visitors.length === 0) {
-                list.innerHTML = '<div style="color:#9ca3af;font-size:12px;text-align:center;padding:20px 0;">暂无访客</div>';
+                list.innerHTML = `<div style="color:#9ca3af;font-size:12px;text-align:center;padding:20px 0;">${escapeHtml(t('emptyGuests'))}</div>`;
                 return;
             }
 
             list.innerHTML = visitors.map(agent => {
-                const name = agent.name || '未命名访客';
-                const authStatus = agent.authStatus || 'pending';
-                const state = agent.state || 'idle';
-                const statusMap = {
-                    approved: '已授权',
-                    pending: '待授权',
-                    rejected: '已拒绝',
-                    offline: '离线'
-                };
-                const stateMap = {
-                    idle: '待命',
-                    writing: '工作',
-                    researching: '调研',
-                    executing: '执行',
-                    syncing: '同步',
-                    error: '报警'
-                };
+                const name = agent.name || t('visitorFallbackName');
+                const localized = getLocalizedStatus(agent);
+                const detail = agent.detail || '';
+                const subtitle = `${localized.authText} · ${localized.stateText}`;
+                const safeName = escapeHtml(name);
+                const jsAgentId = JSON.stringify(agent.agentId || '').replace(/"/g, '&quot;');
+                const jsName = JSON.stringify(name).replace(/"/g, '&quot;');
 
-                const statusText = statusMap[authStatus] || authStatus;
-                const stateText = stateMap[state] || state;
-                const subtitle = `${statusText} · ${stateText}`;
-
-                const pendingActions = `<button onclick="alert('交换 skill 功能开发中')">交换skill</button><button class="leave-btn" onclick="leaveGuestAgent('${agent.agentId}','${name}')">离开房间</button>`;
+                const pendingActions = `<button onclick="alert('Skill連携は準備中です')">${escapeHtml(t('actionExchangeSkill'))}</button><button class="leave-btn" onclick="leaveGuestAgent(${jsAgentId},${jsName})">${escapeHtml(t('actionLeaveRoom'))}</button>`;
 
                 return `
-                  <div class="guest-agent-item" data-name="${name}">
+                  <div class="guest-agent-item" data-name="${safeName}">
                     <div>
-                      <div class="guest-agent-name">${name}</div>
-                      <div style="font-size:11px;color:#cbd5e1;">${subtitle}</div>
+                      <div class="guest-agent-name">${safeName}</div>
+                      <div class="guest-agent-meta"><span class="guest-status-pill ${localized.tone}">${escapeHtml(subtitle)}</span></div>
+                      ${detail ? `<div class="guest-agent-detail" title="${escapeHtml(detail)}">${escapeHtml(detail)}</div>` : ''}
                     </div>
                     <div class="guest-agent-buttons">
                       ${pendingActions}
